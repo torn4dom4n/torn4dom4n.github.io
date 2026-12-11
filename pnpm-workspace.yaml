@@ -2,8 +2,8 @@ allowBuilds:
   esbuild: false
 autoDedupe: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@^1.10.0
-  vite-plus: 1.10.0
+  vite: npm:@voidzero-dev/vite-plus-core@^1.9.0
+  vite-plus: 1.9.0
 lockfile:
   includeResolutionSettings: true
 minimumReleaseAge: 0

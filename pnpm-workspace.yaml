@@ -1,11 +1,19 @@
 allowBuilds:
   esbuild: false
 autoDedupe: true
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@^1.10.0
+  vite-plus: 1.10.0
 lockfile:
   includeResolutionSettings: true
 minimumReleaseAge: 0
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@^1.6.0
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowVersions:
+    vite: "*"
 shellEmulator: true
 trustLockfile: true
 trustPolicy: no-downgrade

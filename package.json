@@ -1,6 +1,6 @@
 {
   "name": "@torn4dom4n/website",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
   "description": "Long Nhat Nguyen's website",
   "type": "module",
@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint",
-    "format": "oxfmt --write ."
+    "fmt": "oxfmt"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -32,6 +32,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "tailwindcss": "^4.3.5",

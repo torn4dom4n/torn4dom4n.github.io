@@ -70,7 +70,7 @@ export default function NotFound() {
       {/* Centered Drawesome interactive canvas area */}
       <GridContainer>
         <div className="px-2 py-4 max-sm:px-4 sm:py-6">
-          <div className="relative mx-auto h-[500px] w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-muted/20 p-2 shadow-sm sm:p-4">
+          <div className="relative mx-auto h-125 w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-muted/20 p-2 shadow-sm sm:p-4">
             {isMounted &&
               (isNarrow ? (
                 <Draw

@@ -77,20 +77,20 @@ function Reel({ className }: ReelProps) {
       <svg
         aria-hidden="true"
         style={{ transform: "rotate(var(--reel-rotation, 0deg))" }}
-        className="absolute inset-0 origin-center rounded-full will-change-transform motion-reduce:!rotate-0"
+        className="absolute inset-0 origin-center rounded-full will-change-transform motion-reduce:rotate-0!"
         viewBox="0 0 100 100"
       >
         <circle className="fill-white" cx="50" cy="50" r="48" />
         {REEL_SPOKES.map((spokeRotation) => (
           <path
-            className="fill-[var(--reel-teeth)] stroke-[var(--reel-tooth-stroke)] [stroke-width:1.25] [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.32))] [stroke-linejoin:round]"
+            className="fill-(--reel-teeth) stroke-(--reel-tooth-stroke) stroke-[1.25] filter-[drop-shadow(0_1px_1px_rgba(0,0,0,0.32))] [stroke-linejoin:round]"
             d="M46 3h8v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"
             key={spokeRotation}
             transform={`rotate(${spokeRotation} 50 50)`}
           />
         ))}
         <circle
-          className="fill-none stroke-[var(--reel-window-color)] [stroke-width:3]"
+          className="fill-none stroke-(--reel-window-color) stroke-3"
           cx="50"
           cy="50"
           r="48"
@@ -112,7 +112,7 @@ function Screw({ className }: ScrewProps) {
     <div
       aria-hidden="true"
       className={cn(
-        "absolute z-3 aspect-square w-[3.3%] rounded-full border border-[oklch(0.05_0_0)] bg-[radial-gradient(circle_at_36%_30%,oklch(0.44_0_0),oklch(0.26_0_0)_48%,oklch(0.16_0_0)_78%)] shadow-[inset_0_1px_1px_oklch(1_0_0_/_0.26),0_1px_1px_oklch(0_0_0_/_0.38)]",
+        "absolute z-3 aspect-square w-[3.3%] rounded-full border border-[oklch(0.05_0_0)] bg-[radial-gradient(circle_at_36%_30%,oklch(0.44_0_0),oklch(0.26_0_0)_48%,oklch(0.16_0_0)_78%)] shadow-[inset_0_1px_1px_oklch(1_0_0/0.26),0_1px_1px_oklch(0_0_0/0.38)]",
         className,
       )}
     >
@@ -371,68 +371,68 @@ export const CassettePlayer = memo(function CassettePlayer({
       aria-label={`${resolvedTrackTitle} audio player`}
       {...sectionProps}
       className={cn(
-        "[container-type:inline-size] grid min-h-[500px] w-full place-items-center overflow-hidden rounded-[13px] bg-background px-8 py-16 text-foreground",
+        "@container grid min-h-125 w-full place-items-center overflow-hidden rounded-[13px] bg-background px-8 py-16 text-foreground",
         // Light mode (default) -> Premium Dark-Charcoal Casing (extremely visible against light page background)
         "[--casing-bg:linear-gradient(165deg,oklch(0.22_0_0)_0%,oklch(0.14_0_0)_52%,oklch(0.08_0_0)_100%)]",
-        "[--casing-border:oklch(1_0_0_/_0.05)]",
-        "[--casing-shadow:0_28px_48px_oklch(0_0_0_/_0.3),0_8px_16px_oklch(0_0_0_/_0.2),inset_0_2px_2px_oklch(1_0_0_/_0.12),inset_0_-3px_6px_oklch(0_0_0_/_0.85)]",
-        "[--inner-casing-border:oklch(1_0_0_/_0.05)]",
-        "[--inner-casing-shadow:inset_0_0_0_1px_oklch(0_0_0_/_0.5)]",
+        "[--casing-border:oklch(1_0_0/0.05)]",
+        "[--casing-shadow:0_28px_48px_oklch(0_0_0/0.3),0_8px_16px_oklch(0_0_0/0.2),inset_0_2px_2px_oklch(1_0_0/0.12),inset_0_-3px_6px_oklch(0_0_0/0.85)]",
+        "[--inner-casing-border:oklch(1_0_0/0.05)]",
+        "[--inner-casing-shadow:inset_0_0_0_1px_oklch(0_0_0/0.5)]",
         "[--button-bg:oklch(0.62_0_0)]",
-        "[--button-border:oklch(0.79_0_0_/_0.5)]",
+        "[--button-border:oklch(0.79_0_0/0.5)]",
         "[--button-hover-bg:oklch(0.58_0_0)]",
         "[--button-text:oklch(0.99_0_0)]",
         "[--progress-indicator-bg:oklch(1_0_0)]",
-        "[--progress-text-color:oklch(0.99_0_0_/_0.8)]",
+        "[--progress-text-color:oklch(0.99_0_0/0.8)]",
         "[--progress-thumb-border:oklch(1_0_0)]",
-        "[--progress-track-bg:oklch(1_0_0_/_0.2)]",
+        "[--progress-track-bg:oklch(1_0_0/0.2)]",
         "[--reel-teeth-stroke:oklch(0.35_0_0)]",
         "[--reel-teeth:oklch(0.24_0_0)]",
         "[--reel-window-color:oklch(0.14_0_0)]",
         "[--tape-window-casing-bg:oklch(0.12_0_0)]",
         "[--tape-window-casing-border:oklch(0.09_0_0)]",
-        "[--tape-window-casing-gradient:linear-gradient(to_bottom,oklch(1_0_0_/_0.05),transparent_42%)]",
-        "[--tape-window-casing-shadow:inset_0_3px_6px_oklch(0_0_0_/_0.85),0_0_0_2px_oklch(1_0_0_/_0.05)]",
+        "[--tape-window-casing-gradient:linear-gradient(to_bottom,oklch(1_0_0/0.05),transparent_42%)]",
+        "[--tape-window-casing-shadow:inset_0_3px_6px_oklch(0_0_0/0.85),0_0_0_2px_oklch(1_0_0/0.05)]",
         "[--trapezoid-panel-bg:color-mix(in_oklch,oklch(0.08_0_0)_20%,transparent)]",
         "[--label-bg:oklch(0.98_0_0)]",
-        "[--label-border:oklch(0_0_0_/_0.08)]",
-        "[--label-catalogue:oklch(0.145_0_0_/_0.7)]",
+        "[--label-border:oklch(0_0_0/0.08)]",
+        "[--label-catalogue:oklch(0.145_0_0/0.7)]",
         "[--label-ink:oklch(0.145_0_0)]",
-        "[--label-kicker:oklch(0.145_0_0_/_0.85)]",
+        "[--label-kicker:oklch(0.145_0_0/0.85)]",
         "[--label-stripe-one:oklch(0.88_0_0)]",
         "[--label-stripe-two:oklch(0.76_0_0)]",
         "[--label-stripe-three:oklch(0.64_0_0)]",
         // Dark mode (inverted) -> Premium Light-White Casing (extremely visible against dark page background)
         "dark:[--casing-bg:linear-gradient(165deg,oklch(0.99_0_0)_0%,oklch(0.95_0_0)_52%,oklch(0.91_0_0)_100%)]",
-        "dark:[--casing-border:oklch(0_0_0_/_0.08)]",
-        "dark:[--casing-shadow:0_28px_48px_oklch(0_0_0_/_0.12),0_8px_16px_oklch(0_0_0_/_0.08),inset_0_2px_2px_oklch(1_0_0),inset_0_-3px_6px_oklch(0_0_0_/_0.1)]",
-        "dark:[--inner-casing-border:oklch(0_0_0_/_0.06)]",
-        "dark:[--inner-casing-shadow:inset_0_0_0_1px_oklch(0_0_0_/_0.12)]",
+        "dark:[--casing-border:oklch(0_0_0/0.08)]",
+        "dark:[--casing-shadow:0_28px_48px_oklch(0_0_0/0.12),0_8px_16px_oklch(0_0_0/0.08),inset_0_2px_2px_oklch(1_0_0),inset_0_-3px_6px_oklch(0_0_0/0.1)]",
+        "dark:[--inner-casing-border:oklch(0_0_0/0.06)]",
+        "dark:[--inner-casing-shadow:inset_0_0_0_1px_oklch(0_0_0/0.12)]",
         "dark:[--button-bg:oklch(0.145_0_0)]",
-        "dark:[--button-border:oklch(0_0_0_/_0.12)]",
+        "dark:[--button-border:oklch(0_0_0/0.12)]",
         "dark:[--button-hover-bg:oklch(0.25_0_0)]",
         "dark:[--button-text:oklch(0.99_0_0)]",
         "dark:[--progress-indicator-bg:oklch(0.145_0_0)]",
-        "dark:[--progress-text-color:oklch(0.145_0_0_/_0.8)]",
+        "dark:[--progress-text-color:oklch(0.145_0_0/0.8)]",
         "dark:[--progress-thumb-border:oklch(0.145_0_0)]",
-        "dark:[--progress-track-bg:oklch(0_0_0_/_0.15)]",
+        "dark:[--progress-track-bg:oklch(0_0_0/0.15)]",
         "dark:[--reel-teeth-stroke:oklch(0.14_0_0)]",
         "dark:[--reel-teeth:oklch(0.18_0_0)]",
         "dark:[--reel-window-color:oklch(0.18_0_0)]",
         "dark:[--tape-window-casing-bg:oklch(0.31_0_0)]",
         "dark:[--tape-window-casing-border:oklch(0.14_0_0)]",
-        "dark:[--tape-window-casing-gradient:linear-gradient(to_bottom,oklch(1_0_0_/_0.1),transparent_42%)]",
-        "dark:[--tape-window-casing-shadow:inset_0_3px_6px_oklch(0_0_0_/_0.72),0_0_0_2px_oklch(1_0_0_/_0.08)]",
+        "dark:[--tape-window-casing-gradient:linear-gradient(to_bottom,oklch(1_0_0/0.1),transparent_42%)]",
+        "dark:[--tape-window-casing-shadow:inset_0_3px_6px_oklch(0_0_0/0.72),0_0_0_2px_oklch(1_0_0/0.08)]",
         "dark:[--trapezoid-panel-bg:color-mix(in_oklch,oklch(0.48_0_0)_20%,transparent)]",
         "dark:[--label-bg:oklch(0.145_0_0)]",
-        "dark:[--label-border:oklch(1_0_0_/_0.15)]",
-        "dark:[--label-catalogue:oklch(0.985_0_0_/_0.7)]",
+        "dark:[--label-border:oklch(1_0_0/0.15)]",
+        "dark:[--label-catalogue:oklch(0.985_0_0/0.7)]",
         "dark:[--label-ink:oklch(0.985_0_0)]",
-        "dark:[--label-kicker:oklch(0.985_0_0_/_0.85)]",
+        "dark:[--label-kicker:oklch(0.985_0_0/0.85)]",
         "dark:[--label-stripe-one:oklch(0.22_0_0)]",
         "dark:[--label-stripe-two:oklch(0.30_0_0)]",
         "dark:[--label-stripe-three:oklch(0.38_0_0)]",
-        "max-[560px]:min-h-[480px] max-[560px]:px-3.5 max-[560px]:py-12",
+        "max-[560px]:min-h-120 max-[560px]:px-3.5 max-[560px]:py-12",
         className,
       )}
       ref={ref}
@@ -478,15 +478,15 @@ export const CassettePlayer = memo(function CassettePlayer({
         ))}
       </audio>
 
-      <div className="w-full max-w-[530px]">
+      <div className="w-full max-w-132.5">
         <div
-          className="relative aspect-[1.58] w-full overflow-hidden rounded-[18px] border border-[var(--casing-border)] shadow-[var(--casing-shadow)] [--left-tape-scale:1] [--reel-rotation:0deg] [--right-tape-scale:0.6] max-[560px]:rounded-xl"
+          className="relative aspect-[1.58] w-full overflow-hidden rounded-[18px] border border-(--casing-border) shadow-(--casing-shadow) [--left-tape-scale:1] [--reel-rotation:0deg] [--right-tape-scale:0.6] max-[560px]:rounded-xl"
           style={{ backgroundImage: "var(--casing-bg)" }}
           ref={cassetteRef}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-1.5 rounded-[13px] border border-[var(--inner-casing-border)] shadow-[var(--inner-casing-shadow)]"
+            className="pointer-events-none absolute inset-1.5 rounded-[13px] border border-(--inner-casing-border) shadow-(--inner-casing-shadow)"
           />
           <div
             aria-hidden="true"
@@ -498,27 +498,27 @@ export const CassettePlayer = memo(function CassettePlayer({
           <Screw className="bottom-[4%] left-[2.53%]" />
           <Screw className="right-[2.53%] bottom-[4%]" />
 
-          <div className="[container-type:inline-size] absolute top-[9.5%] right-[8.5%] bottom-[34%] left-[8.5%] z-1 overflow-clip rounded-[9px] border-4 border-transparent bg-[var(--label-bg)] text-[var(--label-ink)] shadow-[inset_0_0_12px_oklch(0.38_0_0_/_0.12)] [overflow-clip-margin:border-box] max-[560px]:rounded-md">
+          <div className="@container absolute top-[9.5%] right-[8.5%] bottom-[34%] left-[8.5%] z-1 overflow-clip rounded-[9px] border-4 border-transparent bg-(--label-bg) text-(--label-ink) shadow-[inset_0_0_12px_oklch(0.38_0_0/0.12)] [overflow-clip-margin:border-box] max-[560px]:rounded-md">
             <div className="relative z-2 mx-4 mt-3 flex items-stretch justify-between">
               <div className="grid min-w-0 content-between gap-y-1">
-                <span className="relative z-2 flex items-baseline justify-between font-mono text-[clamp(8px,2.5cqw,11px)] leading-none font-bold tracking-[0.12em] text-[var(--label-kicker)] uppercase">
+                <span className="relative z-2 flex items-baseline justify-between font-mono text-[clamp(8px,2.5cqw,11px)] leading-none font-bold tracking-[0.12em] text-(--label-kicker) uppercase">
                   {archiveLabel}
                 </span>
                 <span className="relative z-2 block truncate font-sans text-[clamp(12px,4.6cqw,20px)] leading-none font-semibold tracking-[-0.04em]">
                   {resolvedTrackTitle}
                 </span>
                 {resolvedTrackArtist ? (
-                  <span className="relative z-2 block truncate font-mono text-[clamp(8px,2.3cqw,10px)] leading-none font-bold tracking-[0.04em] text-[var(--label-kicker)]">
+                  <span className="relative z-2 block truncate font-mono text-[clamp(8px,2.3cqw,10px)] leading-none font-bold tracking-[0.04em] text-(--label-kicker)">
                     {resolvedTrackArtist}
                   </span>
                 ) : null}
               </div>
 
               <div className="ml-2 grid shrink-0 content-between justify-items-end gap-y-2 font-mono leading-none font-bold uppercase">
-                <span className="rounded-full border border-[var(--label-ink)] bg-[var(--label-ink)] px-[7px] py-1 text-[clamp(8px,2.5cqw,11px)] tracking-[0.08em] text-[var(--label-bg)]">
+                <span className="rounded-full border border-(--label-ink) bg-(--label-ink) px-1.75 py-1 text-[clamp(8px,2.5cqw,11px)] tracking-[0.08em] text-(--label-bg)">
                   {sideLabel}
                 </span>
-                <span className="font-mono text-[clamp(7px,2.2cqw,10px)] tracking-[0.08em] text-[var(--label-catalogue)]">
+                <span className="font-mono text-[clamp(7px,2.2cqw,10px)] tracking-[0.08em] text-(--label-catalogue)">
                   {catalogueNumber}
                 </span>
               </div>
@@ -529,12 +529,12 @@ export const CassettePlayer = memo(function CassettePlayer({
                 aria-hidden="true"
                 className="absolute -inset-x-1 top-1/2 grid h-[58%] -translate-y-1/2 grid-rows-3 gap-y-1"
               >
-                <span className="bg-[var(--label-stripe-one)]" />
-                <span className="bg-[var(--label-stripe-two)]" />
-                <span className="bg-[var(--label-stripe-three)]" />
+                <span className="bg-(--label-stripe-one)" />
+                <span className="bg-(--label-stripe-two)" />
+                <span className="bg-(--label-stripe-three)" />
               </div>
 
-              <div className="[container-type:size] absolute inset-x-[17.5%] inset-y-0 z-3 overflow-hidden rounded-full bg-[var(--reel-window-color)] bg-[linear-gradient(oklch(1_0_0_/_0.13),transparent_45%)] shadow-[0_0_0_4px_var(--label-border),inset_0_3px_8px_oklch(0_0_0_/_0.58)]">
+              <div className="@container-size absolute inset-x-[17.5%] inset-y-0 z-3 overflow-hidden rounded-full bg-(--reel-window-color) bg-[linear-gradient(oklch(1_0_0/0.13),transparent_45%)] shadow-[0_0_0_4px_var(--label-border),inset_0_3px_8px_oklch(0_0_0/0.58)]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-25 mix-blend-multiply"
@@ -542,29 +542,29 @@ export const CassettePlayer = memo(function CassettePlayer({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute top-[12%] right-[28%] bottom-[12%] left-[28%] z-2 flex items-center justify-evenly overflow-hidden rounded-[3px] border-2 border-[var(--tape-window-casing-border)] bg-[var(--tape-window-casing-bg)] bg-[var(--tape-window-casing-gradient)] shadow-[var(--tape-window-casing-shadow)]"
+                  className="absolute top-[12%] right-[28%] bottom-[12%] left-[28%] z-2 flex items-center justify-evenly overflow-hidden rounded-[3px] border-2 border-(--tape-window-casing-border) bg-(--tape-window-casing-bg) shadow-(--tape-window-casing-shadow)"
                 >
-                  <span className="absolute top-1/2 left-[calc(13.26%-28%)] aspect-square h-[360%] -translate-x-1/2 -translate-y-1/2 scale-[var(--left-tape-scale)] rounded-full border border-[oklch(0.09_0_0)] bg-[repeating-radial-gradient(circle,oklch(0.05_0_0)_0_2px,oklch(0.16_0_0)_2px_4px)] shadow-[inset_0_0_5px_oklch(0_0_0_/_0.7),0_1px_2px_oklch(0_0_0_/_0.5)] will-change-transform" />
-                  <span className="absolute top-1/2 left-[calc(72%-13.26%)] aspect-square h-[360%] -translate-x-1/2 -translate-y-1/2 scale-[var(--right-tape-scale)] rounded-full border border-[oklch(0.09_0_0)] bg-[repeating-radial-gradient(circle,oklch(0.05_0_0)_0_2px,oklch(0.16_0_0)_2px_4px)] shadow-[inset_0_0_5px_oklch(0_0_0_/_0.7),0_1px_2px_oklch(0_0_0_/_0.5)] will-change-transform" />
+                  <span className="absolute top-1/2 left-[-14.74%] aspect-square h-[360%] -translate-x-1/2 -translate-y-1/2 scale-(--left-tape-scale) rounded-full border border-[oklch(0.09_0_0)] bg-[repeating-radial-gradient(circle,oklch(0.05_0_0)_0_2px,oklch(0.16_0_0)_2px_4px)] shadow-[inset_0_0_5px_oklch(0_0_0/0.7),0_1px_2px_oklch(0_0_0/0.5)] will-change-transform" />
+                  <span className="absolute top-1/2 left-[58.74%] aspect-square h-[360%] -translate-x-1/2 -translate-y-1/2 scale-(--right-tape-scale) rounded-full border border-[oklch(0.09_0_0)] bg-[repeating-radial-gradient(circle,oklch(0.05_0_0)_0_2px,oklch(0.16_0_0)_2px_4px)] shadow-[inset_0_0_5px_oklch(0_0_0/0.7),0_1px_2px_oklch(0_0_0/0.5)] will-change-transform" />
                   {TAPE_WINDOW_DIVIDERS.map((divider) => (
                     <span
-                      className="relative z-1 h-[42%] w-0.5 bg-[oklch(0.88_0_0_/_0.28)]"
+                      className="relative z-1 h-[42%] w-0.5 bg-[oklch(0.88_0_0/0.28)]"
                       key={divider}
                     />
                   ))}
                 </div>
                 <Reel className="left-[13.26%]" />
-                <Reel className="left-[calc(100%-13.26%)]" />
+                <Reel className="left-[86.74%]" />
               </div>
             </div>
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 z-10 rounded-[inherit] border-4 border-[var(--label-border)]"
+              className="pointer-events-none absolute -inset-1 z-10 rounded-[inherit] border-4 border-(--label-border)"
             />
           </div>
 
-          <div className="absolute right-[8.5%] bottom-[19%] left-[8.5%] z-5 flex items-center gap-x-3 font-sans text-xs leading-4 font-normal text-[var(--progress-text-color)] tabular-nums">
+          <div className="absolute right-[8.5%] bottom-[19%] left-[8.5%] z-5 flex items-center gap-x-3 font-sans text-xs leading-4 font-normal text-(--progress-text-color) tabular-nums">
             <span>
               <span className="sr-only">Elapsed time </span>
               <time dateTime={formatDuration(currentTime)}>{formatTime(currentTime)}</time>
@@ -587,14 +587,14 @@ export const CassettePlayer = memo(function CassettePlayer({
                 onPointerCancel={finishScrubbing}
                 onPointerDown={startScrubbing}
               >
-                <Slider.Track className="relative h-[3px] w-full translate-y-0.5 rounded-full bg-[var(--progress-track-bg)]">
-                  <Slider.Indicator className="h-full rounded-full bg-[var(--progress-indicator-bg)]" />
+                <Slider.Track className="relative h-0.75 w-full translate-y-0.5 rounded-full bg-(--progress-track-bg)">
+                  <Slider.Indicator className="h-full rounded-full bg-(--progress-indicator-bg)" />
                   <Slider.Thumb
                     getAriaLabel={() => `Seek through ${resolvedTrackTitle}`}
                     getAriaValueText={(_formattedValue, value) =>
                       `${formatTime(value)} of ${formatTime(duration)}`
                     }
-                    className="size-[13px] rounded-full border-2 border-[var(--progress-thumb-border)] bg-[var(--progress-indicator-bg)] shadow-[0_1px_4px_oklch(0.24_0_0_/_0.38)] outline-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-[oklch(0.985_0_0)] dark:has-[:focus-visible]:outline-[oklch(0.145_0_0)]"
+                    className="size-3.25 rounded-full border-2 border-(--progress-thumb-border) bg-(--progress-indicator-bg) shadow-[0_1px_4px_oklch(0.24_0_0/0.38)] outline-none has-focus-visible:outline-2 has-focus-visible:outline-offset-[3px] has-focus-visible:outline-[oklch(0.985_0_0)] dark:has-focus-visible:outline-[oklch(0.145_0_0)]"
                   />
                 </Slider.Track>
               </Slider.Control>
@@ -606,12 +606,12 @@ export const CassettePlayer = memo(function CassettePlayer({
             </span>
           </div>
 
-          <div className="absolute right-[27%] bottom-[3.5%] left-[27%] z-4 flex h-[16%] items-center justify-center bg-[var(--trapezoid-panel-bg)] px-[12%] shadow-[inset_0_3px_8px_oklch(0_0_0_/_0.5)] [clip-path:polygon(13%_0,87%_0,100%_100%,0_100%)]">
+          <div className="absolute right-[27%] bottom-[3.5%] left-[27%] z-4 flex h-[16%] items-center justify-center bg-(--trapezoid-panel-bg) px-[12%] shadow-[inset_0_3px_8px_oklch(0_0_0/0.5)] [clip-path:polygon(13%_0,87%_0,100%_100%,0_100%)]">
             <button
               aria-label={isPlaying ? `Pause ${resolvedTrackTitle}` : `Play ${resolvedTrackTitle}`}
               className={cn(
                 BUTTON_CLASSES,
-                "w-[clamp(30px,8.2cqw,43px)] border-[var(--button-border)] bg-[var(--button-bg)] text-[var(--button-text)] shadow-[0_3px_8px_oklch(0_0_0_/_0.32),inset_0_1px_0_oklch(1_0_0_/_0.25)] hover:bg-[var(--button-hover-bg)]",
+                "w-[clamp(30px,8.2cqw,43px)] border-(--button-border) bg-(--button-bg) text-(--button-text) shadow-[0_3px_8px_oklch(0_0_0/0.32),inset_0_1px_0_oklch(1_0_0/0.25)] hover:bg-(--button-hover-bg)",
               )}
               onClick={togglePlayback}
               type="button"

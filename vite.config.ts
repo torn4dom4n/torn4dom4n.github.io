@@ -1,11 +1,11 @@
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
 import Icons from "unplugin-icons/vite";
 import { defineConfig } from "vite";
 
 const base = process.env.BASE || "/";
 
-// https://vite.dev/config/
 export default defineConfig({
   base,
   plugins: [
@@ -18,6 +18,7 @@ export default defineConfig({
         host: process.env.VITE_SITE_URL || "http://localhost:5173",
       },
     }),
+    viteReact(),
     tailwindcss(),
     Icons({
       compiler: "jsx",

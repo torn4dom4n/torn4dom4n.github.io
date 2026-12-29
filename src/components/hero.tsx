@@ -57,11 +57,11 @@ export default function Hero() {
               Hello
               <span
                 aria-hidden="true"
-                className="absolute top-[30%] -right-4 -left-4 h-[2px] bg-foreground/45"
+                className="absolute top-[30%] -right-4 -left-4 h-0.5 bg-foreground/45"
               />
               <span
                 aria-hidden="true"
-                className="absolute -right-4 bottom-[10%] -left-4 h-[2px] bg-foreground/45"
+                className="absolute -right-4 bottom-[10%] -left-4 h-0.5 bg-foreground/45"
               />
             </span>
           </h1>
@@ -99,16 +99,16 @@ export default function Hero() {
       <GridContainer>
         <div className="flex max-w-(--breakpoint-md) flex-col gap-4 px-2 max-sm:px-4">
           <p className="text-lg/7 text-muted-foreground">
-            ​I want to be an author, a filmmaker, a journalist, a café owner, a therapist, an
+            I want to be an author, a filmmaker, a journalist, a café owner, a therapist, an
             architect, and a DJ on stage.
           </p>
           <p className="text-lg/7 text-muted-foreground">
-            ​I want to photograph strangers in a quiet town. But I also want to get lost in the bass
+            I want to photograph strangers in a quiet town. But I also want to get lost in the bass
             of a crowded, underground club. I want to build things with my hands. I want to carry
             everyone’s secrets. I want to leave a mark. I want to melt into the void.
           </p>
           <p className="text-lg/7 text-muted-foreground">
-            ​I keep trying to fit into one outline, but the ink always spills over. Maybe I’m not
+            I keep trying to fit into one outline, but the ink always spills over. Maybe I’m not
             supposed to be a completed statue. Maybe I’m just a constellation — a thousand different
             points of light connected by chance.
           </p>

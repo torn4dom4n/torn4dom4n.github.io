@@ -1,6 +1,5 @@
 # Agents Guide
 
-
 Personal website built with Vite and TanStack Start.
 
 ## Commands

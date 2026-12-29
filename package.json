@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint --fix",
-    "fmt": "oxfmt"
+    "format": "oxfmt"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -1,12 +1,13 @@
-import FacebookIcon from "~icons/simple-icons/facebook";
-import GitHubIcon from "~icons/simple-icons/github";
-import InstagramIcon from "~icons/simple-icons/instagram";
-import LinkedInIcon from "~icons/simple-icons/linkedin";
-import RedditIcon from "~icons/simple-icons/reddit";
-import SoundCloudIcon from "~icons/simple-icons/soundcloud";
-import XIcon from "~icons/simple-icons/x";
-import YouTubeIcon from "~icons/simple-icons/youtube";
-
+import {
+  FacebookIcon,
+  GitHubIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  RedditIcon,
+  SoundCloudIcon,
+  XIcon,
+  YouTubeIcon,
+} from "@/components/icons";
 import GridContainer from "@/components/ui/grid-container";
 import SectionHeader from "@/components/ui/section-header";
 

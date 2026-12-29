@@ -30,7 +30,7 @@
       "@/*": ["./src/*"]
     },
     /* Type Declarations */
-    "types": ["node", "react", "react-dom", "vite/client", "unplugin-icons/types/react"]
+    "types": ["node", "react", "react-dom", "vite/client"]
   },
   "include": ["src"]
 }

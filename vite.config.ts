@@ -1,7 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import Icons from "unplugin-icons/vite";
 import { defineConfig } from "vite";
 
 const base = process.env.BASE || "/";
@@ -20,10 +19,6 @@ export default defineConfig({
     }),
     viteReact(),
     tailwindcss(),
-    Icons({
-      compiler: "jsx",
-      jsx: "react",
-    }),
   ],
   resolve: {
     tsconfigPaths: true,

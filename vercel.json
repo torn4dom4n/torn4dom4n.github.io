@@ -1,7 +1,7 @@
 {
   "name": "@torn4dom4n/website",
   "framework": "vite",
-  "buildCommand": "vpr build",
+  "buildCommand": "pnpm build",
   "outputDirectory": "dist/client",
   "github": {
     "autoJobCancelation": true

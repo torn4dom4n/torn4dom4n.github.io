@@ -5,13 +5,12 @@
   "description": "Long Nhat Nguyen's website",
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "vp build",
-    "preview": "vp preview",
-    "lint": "vp lint",
-    "format": "vp fmt",
-    "check": "vp check --fix",
-    "prepare": "vp config"
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "format": "oxfmt --write .",
+    "check": "oxfmt --check . && oxlint"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -27,18 +26,19 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@iconify-json/simple-icons": "^1.2.102",
+    "@iconify-json/simple-icons": "^1.2.108",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "unplugin-icons": "^24.0.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^1.6.0",
-    "vite-plus": "^1.6.0"
+    "typescript": "^7.1.2",
+    "unplugin-icons": "^24.0.1",
+    "vite": "^8.4.6"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.31.0"
 }

@@ -1,4 +1,4 @@
-# Agents Guide
+# Agent Instructions
 
 Personal website built with Vite and TanStack Start.
 
